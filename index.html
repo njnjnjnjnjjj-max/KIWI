@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All The Best - Kiwi Ji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;700&family=Inter:wght@300;500&family=Gaegu&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sparkle-blue: #0077b6;
+            --deep-blue: #03045e;
+            --peach: #ffe5d9;
+            --gold: #d4af37;
+            --paper: #fdfcf8;
+            --text-matte: #2d3436;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #ffffff, #e3effd);
+        }
+
+        /* 3D Scene Setup */
+        .scene {
+            width: 400px;
+            height: 550px;
+            perspective: 2000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .book {
+            width: 380px;
+            height: 520px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            cursor: pointer;
+        }
+
+        /* Individual Page Styles */
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            background: var(--paper);
+            border-radius: 4px 20px 20px 4px;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.08);
+        }
+
+        .page-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .back { transform: rotateY(180deg); background: #fafafa; }
+
+        /* --- THEMES --- */
+
+        /* 1. Sparkle Blue Cover */
+        .cover-front {
+            background: linear-gradient(135deg, var(--sparkle-blue), var(--deep-blue));
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: twinkle 5s infinite;
+            opacity: 0.4;
+        }
+
+        /* 2. Peach Luck Page (As per Image 1) */
+        .peach-page {
+            background-color: var(--peach);
+            background-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+            color: #000;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .luck-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        /* 3. Floral Better Page (As per Image 2) */
+        .floral-page {
+            background: #ffffff;
+            font-family: 'Gaegu', cursive;
+            color: #222;
+        }
+
+        .flower-doodle {
+            position: absolute;
+            width: 80%;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* 4. Final Shine Page */
+        .final-page {
+            background: linear-gradient(to bottom, #ffffff, #eef6ff);
+            justify-content: center;
+        }
+
+        /* Typography & Signature */
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: 2px; }
+        
+        .signature-container {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            text-align: left;
+        }
+
+        .wish-prefix {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--sparkle-blue);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .niyati-sign {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--text-matte);
+        }
+
+        /* Helper Classes */
+        .flipped { transform: rotateY(-180deg); }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .chem-icon { position: absolute; opacity: 0.1; width: 60px; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="book" id="book" onclick="flipPage()">
+            
+            <!-- FINAL PAGE (Deepest) -->
+            <div class="page" style="z-index: 1;">
+                <div class="page-face final-page">
+                    <p class="niyati-sign" style="text-align: center; padding: 30px; font-size: 2.2rem; line-height: 1.2;">
+                        "U WILL DO GOOD BESTEST AND U WILL SHINE AND MAKE IT LIKE UU ALWAYS DO."
+                    </p>
+                    <div class="signature-container">
+                        <div class="wish-prefix">With all best wishes,</div>
+                        <div class="niyati-sign">Niyati</div>
+                    </div>
+                    <!-- Sparkle Star -->
+                    <svg style="position: absolute; top: 50px; right: 50px; animation: float 3s infinite" width="40" height="40" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#d4af37"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- PAGE 4 (Shayari) -->
+            <div class="page" id="p4" style="z-index: 2;">
+                <div class="page-face">
+                    <p class="niyati-sign" style="color: #444; font-size: 1.5rem;">
+                        Raat bhar jo mehnat jag kar ki hai tumne,<br>
+                        Uska rang zaroor chamkega subah ki roshni mein.
+                    </p>
+                    <div style="height: 1px; width: 50px; background: var(--gold); margin: 30px;"></div>
+                    <p style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 3px; color: var(--sparkle-blue);">TUSSI GREAT HO KIWI JI !!</p>
+                </div>
+                <div class="page-face back"></div>
+            </div>
+
+            <!-- PAGE 3 (Floral Better Page - Image 2) -->
+            <div class="page" id="p3" style="z-index: 3;">
+                <div class="page-face floral-page">
+                    <!-- Flower Doodle Replicated -->
+                    <svg class="flower-doodle" viewBox="0 0 200 100">
+                        <g fill="none" stroke-width="1.5">
+                            <circle cx="100" cy="50" r="40" stroke="#f8c291" stroke-dasharray="2,2"/>
+                            <path d="M40,50 Q60,20 80,50" stroke="#ffb8b8" />
+                            <path d="M120,50 Q140,80 160,50" stroke="#a29bfe" />
+                            <circle cx="30" cy="30" r="5" fill="#fab1a0" opacity="0.5"/>
+                            <circle cx="170" cy="70" r="4" fill="#81ecec" opacity="0.5"/>
+                        </g>
+                    </svg>
+                    <p style="font-size: 1.8rem; text-align: center; position: relative;">
+                        you will feel better than<br>you do right now
+                    </p>
+                </div>
+                <div class="page-face back"></div>
+            </div>
+
+            <!-- PAGE 2 (Peach Luck Page - Image 1) -->
+            <div class="page" id="p2" style="z-index: 4;">
+                <div class="page-face peach-page">
+                    <p class="luck-text">
+                        I wish you a very good luck for the future and may you have a wonderful life with no worries.
+                    </p>
+                </div>
+                <div class="page-face back"></div>
+            </div>
+
+            <!-- PAGE 1 (Cover Sparkle Blue) -->
+            <div class="page" id="p1" style="z-index: 5;">
+                <div class="page-face cover-front">
+                    <div class="sparkle"></div>
+                    <p style="font-size: 0.7rem; letter-spacing: 4px; opacity: 0.8; margin-bottom: 15px;">CLASS 12 CHEMISTRY</p>
+                    <h1>ALL THE<br>BEST</h1>
+                    <div style="width: 40px; height: 2px; background: white; margin: 25px;"></div>
+                    <p class="niyati-sign" style="color: #caf0f8; font-size: 2rem;">Kiwi Ji</p>
+                    
+                    <!-- Chem orbit doodle -->
+                    <svg style="margin-top: 40px; opacity: 0.5;" width="50" height="50" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="8" fill="white" />
+                        <ellipse cx="50" cy="50" rx="40" ry="15" stroke="white" fill="none" transform="rotate(45 50 50)" />
+                        <ellipse cx="50" cy="50" rx="40" ry="15" stroke="white" fill="none" transform="rotate(-45 50 50)" />
+                    </svg>
+                </div>
+                <div class="page-face back"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <p style="position: absolute; bottom: 30px; font-size: 0.7rem; letter-spacing: 2px; color: #888;">CLICK CARD TO TURN PAGES</p>
+
+    <script>
+        let currentState = 1;
+        const totalPages = 4;
+
+        function flipPage() {
+            if (currentState <= totalPages) {
+                const page = document.getElementById(`p${currentState}`);
+                page.classList.add('flipped');
+                currentState++;
+            } else {
+                // Reset book to closed state
+                for (let i = totalPages; i >= 1; i--) {
+                    document.getElementById(`p${i}`).classList.remove('flipped');
+                }
+                currentState = 1;
+            }
+        }
+
+        // Mouse move depth effect
+        const book = document.getElementById('book');
+        document.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 30;
+            let y = (window.innerHeight / 2 - e.pageY) / 30;
+            book.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>
